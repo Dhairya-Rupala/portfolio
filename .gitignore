@@ -1,0 +1,20 @@
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Environment variables / Secrets
+.env
+*.pem
+
+# Common logs and caches
+*.log
+.cache/
+
+# Common build/dependency directories
+node_modules/
+dist/
+build/
+venv/
+__pycache__/
+
+.next/
