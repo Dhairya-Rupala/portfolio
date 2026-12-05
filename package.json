@@ -3,9 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-blog-media.mjs",
+    "predev": "node scripts/copy-blog-media.mjs && node scripts/build-feed.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-blog-media.mjs",
+    "prebuild": "node scripts/copy-blog-media.mjs && node scripts/build-feed.mjs",
     "build": "next build",
     "start": "npx serve out"
   },

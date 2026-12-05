@@ -3,6 +3,7 @@ import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import Layout from '../components/Layout'
+import { getNavPosts } from '../lib/posts'
 
 export default function NotFound() {
   return (
@@ -20,4 +21,8 @@ export default function NotFound() {
       </Container>
     </Layout>
   )
+}
+
+export async function getStaticProps() {
+  return { props: { navPosts: getNavPosts() } }
 }

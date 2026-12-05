@@ -7,6 +7,7 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 import ThemeToggle from './ThemeToggle'
+import { useCommandMenu, Kbd } from './CommandMenu'
 import { fonts } from '../lib/theme'
 
 const links = [
@@ -16,6 +17,7 @@ const links = [
 
 export default function Navbar() {
   const { pathname } = useRouter()
+  const { open } = useCommandMenu()
   const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href.replace(/\/$/, '')))
 
   return (
@@ -54,7 +56,16 @@ export default function Navbar() {
               {l.label}
             </Button>
           ))}
-          <Box sx={{ ml: 1 }}>
+          <Button
+            onClick={open}
+            color="inherit"
+            size="small"
+            aria-label="Open command menu"
+            sx={{ display: { xs: 'none', sm: 'inline-flex' }, ml: 1, gap: 0.5, color: 'text.secondary', border: 1, borderColor: 'divider', height: 36, px: 1.25 }}
+          >
+            <Kbd sx={{ border: 0, px: 0, color: 'inherit', fontSize: '0.8rem' }}>⌘K</Kbd>
+          </Button>
+          <Box sx={{ ml: { xs: 0.5, sm: 0.5 } }}>
             <ThemeToggle />
           </Box>
         </Toolbar>

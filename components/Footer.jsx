@@ -6,14 +6,17 @@ import IconButton from '@mui/material/IconButton'
 import GitHub from '@mui/icons-material/GitHub'
 import LinkedIn from '@mui/icons-material/LinkedIn'
 import MailOutlined from '@mui/icons-material/MailOutlined'
+import RssFeedOutlined from '@mui/icons-material/RssFeedOutlined'
+import { withBase } from '../lib/paths'
 import { siteConfig } from '../config/site'
 
-export function SocialLinks({ size = 'small' }) {
+export function SocialLinks({ size = 'small', withRss = false }) {
   const { social } = siteConfig
   const items = [
     social.github && { href: social.github, label: 'GitHub', Icon: GitHub },
     social.linkedin && { href: social.linkedin, label: 'LinkedIn', Icon: LinkedIn },
     social.email && { href: `mailto:${social.email}`, label: 'Email', Icon: MailOutlined },
+    withRss && { href: withBase('/feed.xml'), label: 'RSS feed', Icon: RssFeedOutlined },
   ].filter(Boolean)
   return (
     <Stack direction="row" spacing={0.5}>
@@ -37,12 +40,12 @@ export function SocialLinks({ size = 'small' }) {
 
 export default function Footer() {
   return (
-    <Container component="footer" maxWidth="md" sx={{ mt: { xs: 10, md: 14 }, py: 4, borderTop: 1, borderColor: 'divider' }}>
-      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+    <Container component="footer" maxWidth="md" sx={{ mt: { xs: 10, md: 14 } }}>
+      <Box sx={{ py: 4, borderTop: 1, borderColor: 'divider', display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
         <Typography variant="caption" color="text.secondary">
           © {new Date().getFullYear()} {siteConfig.name}. Built with Next.js & Material UI.
         </Typography>
-        <SocialLinks />
+        <SocialLinks withRss />
       </Box>
     </Container>
   )

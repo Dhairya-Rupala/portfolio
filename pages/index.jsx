@@ -12,26 +12,31 @@ import CareerTimeline from '../components/CareerTimeline'
 import PostList from '../components/PostList'
 import { SocialLinks } from '../components/Footer'
 import { siteConfig } from '../config/site'
-import { getAllPosts } from '../lib/posts'
+import { getAllPosts, getNavPosts } from '../lib/posts'
+import { withHighlight } from '../components/Highlight'
+import ProjectList from '../components/ProjectList'
+import { Kbd } from '../components/CommandMenu'
+import Link from '@mui/material/Link'
+import { fonts } from '../lib/theme'
 
 export default function Home({ posts }) {
-  const { name, title, tagline, bio, interests, education, social } = siteConfig
+  const { name, title, tagline, highlight, bio, interests, education, social, projects } = siteConfig
 
   return (
     <Layout>
       <Container maxWidth="md">
         {/* Hero */}
         <Box component="header" sx={{ pt: { xs: 10, md: 16 }, pb: { xs: 8, md: 12 } }}>
-          <Typography variant="overline" color="text.secondary" component="p" sx={{ mb: 3 }}>
+          <Typography data-reveal style={{ '--i': 0 }} variant="overline" color="text.secondary" component="p" sx={{ mb: 3 }}>
             {title} · Sprinklr
           </Typography>
-          <Typography variant="h1" sx={{ mb: 3, maxWidth: '14ch' }}>
+          <Typography data-reveal style={{ '--i': 1 }} variant="h1" sx={{ mb: 3, maxWidth: '14ch' }}>
             {name}
           </Typography>
-          <Typography variant="subtitle1" color="text.secondary" sx={{ fontSize: { xs: '1.15rem', md: '1.35rem' }, maxWidth: '38ch', mb: 5 }}>
-            {tagline}
+          <Typography data-reveal style={{ '--i': 2 }} variant="subtitle1" color="text.secondary" sx={{ fontSize: { xs: '1.15rem', md: '1.35rem' }, maxWidth: '38ch', mb: 5 }}>
+            {withHighlight(tagline, highlight)}
           </Typography>
-          <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
+          <Stack data-reveal style={{ '--i': 3 }} direction="row" spacing={1.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
             <Button component={NextLink} href="/blog/" variant="contained" endIcon={<ArrowForward />}>
               Read my writing
             </Button>
@@ -44,6 +49,9 @@ export default function Home({ posts }) {
               <SocialLinks size="medium" />
             </Box>
           </Stack>
+          <Typography data-reveal style={{ '--i': 4 }} variant="caption" color="text.disabled" component="p" sx={{ mt: 4, display: { xs: 'none', sm: 'block' } }}>
+            Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to get around quickly.
+          </Typography>
         </Box>
 
         <Section label="About">
@@ -84,6 +92,15 @@ export default function Home({ posts }) {
           ))}
         </Section>
 
+        {projects?.length > 0 && (
+          <Section label="Side projects">
+            <ProjectList projects={projects} />
+            <Button component="a" href={`${social.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" color="inherit" endIcon={<ArrowForward />} sx={{ mt: 3, ml: -1.5 }}>
+              More on GitHub
+            </Button>
+          </Section>
+        )}
+
         <Section label="Writing">
           {posts.length ? (
             <>
@@ -96,11 +113,22 @@ export default function Home({ posts }) {
             <Typography color="text.secondary">Nothing published yet.</Typography>
           )}
         </Section>
+
+        <Section label="Colophon">
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: '60ch' }}>
+            Set in{' '}
+            <Box component="span" sx={{ fontFamily: fonts.serif, color: 'text.primary' }}>Fraunces</Box>, Inter and{' '}
+            <Box component="span" sx={{ fontFamily: fonts.mono, color: 'text.primary', fontSize: '0.9em' }}>JetBrains Mono</Box>. Built with{' '}
+            <Link href="https://nextjs.org" target="_blank" rel="noopener noreferrer" color="inherit">Next.js</Link> and{' '}
+            <Link href="https://mui.com" target="_blank" rel="noopener noreferrer" color="inherit">Material UI</Link>, written in Markdown, and hosted on GitHub Pages.
+            Inspired by the quiet, considered sites of Paco Coursey, Brian Lovin, Delba de Oliveira and Lee Robinson.
+          </Typography>
+        </Section>
       </Container>
     </Layout>
   )
 }
 
 export async function getStaticProps() {
-  return { props: { posts: getAllPosts().slice(0, 3) } }
+  return { props: { posts: getAllPosts().slice(0, 3), navPosts: getNavPosts() } }
 }
