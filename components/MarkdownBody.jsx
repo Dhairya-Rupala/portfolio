@@ -20,9 +20,9 @@ const tokenStyles = (c) => ({
 
 // Muted diagram palette (used by inline SVG diagrams through CSS variables).
 const diagram = {
-  light: { tb: '#0B0B0A', t: '#2A2925', td: '#6F695E', card: '#FCFAF5', code: '#EFE9DC', border: '#D6CEBE', surface: '#F2EDE2',
+  light: { tb: '#0B0B0A', t: '#2A2925', td: '#6F695E', card: '#FCFAF5', code: '#EFE9DC', border: '#D6CEBE', surface: '#F2EDE2', line: '#8F887B',
     accent: '#2F4F7F', g: '#2F6B45', o: '#9A5A1A', r: '#9A3B3B', p: '#5E4485', c: '#2B6B73', y: '#806212', pk: '#94406A' },
-  dark: { tb: '#F7F3EA', t: '#E4DED1', td: '#9C958A', card: '#1A1A18', code: '#161615', border: '#383631', surface: '#121211',
+  dark: { tb: '#F7F3EA', t: '#E4DED1', td: '#9C958A', card: '#1A1A18', code: '#161615', border: '#383631', surface: '#121211', line: '#77716A',
     accent: '#9DB9E3', g: '#A9C99A', o: '#E3B57A', r: '#E39B8B', p: '#C3A6E0', c: '#8FCBCF', y: '#E2CD7F', pk: '#E3A0C0' },
 }
 const softOf = { accent: 'as', g: 'gs', o: 'os', r: 'rs', p: 'ps', c: 'cs', y: 'ys', pk: 'pks' }
@@ -186,6 +186,7 @@ export default function MarkdownBody({ html }) {
           },
           '& svg': { display: 'block', width: '100%', minWidth: 640, height: 'auto', mx: 'auto' },
           '& svg text': { fontFamily: fonts.sans },
+          '& svg text.mono': { fontFamily: fonts.mono, fontVariantLigatures: 'none' },
         },
         '& .md-image img, & .md-video video': { display: 'block', width: '100%', borderRadius: 2, border: 1, borderColor: 'divider' },
         '& .md-video video': { bgcolor: '#000' },
