@@ -42,7 +42,7 @@ export default function Footer() {
   return (
     <Container component="footer" maxWidth="md" sx={{ mt: { xs: 10, md: 14 } }}>
       <Box sx={{ py: 4, borderTop: 1, borderColor: 'divider', display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="text.secondary" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
           © {new Date().getFullYear()} {siteConfig.name}. Built with Next.js & Material UI.
         </Typography>
         <SocialLinks withRss />

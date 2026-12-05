@@ -32,7 +32,7 @@ export default function Navbar() {
       }}
     >
       <Container maxWidth="md">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 60, sm: 68 }, gap: 1 }}>
+        <Toolbar disableGutters sx={{ minHeight: { xs: 60, sm: 68 }, gap: { xs: 0.25, sm: 1 } }}>
           <Typography
             component={NextLink}
             href="/"
@@ -50,6 +50,8 @@ export default function Navbar() {
               sx={{
                 color: isActive(l.href) ? 'text.primary' : 'text.secondary',
                 fontWeight: isActive(l.href) ? 600 : 500,
+                minWidth: 0,
+                px: { xs: 1, sm: 1.5 },
                 '&:hover': { color: 'text.primary', backgroundColor: 'action.hover' },
               }}
             >

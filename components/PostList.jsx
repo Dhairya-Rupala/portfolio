@@ -21,7 +21,7 @@ export default function PostList({ posts }) {
             href={`/blog/${post.slug}/`}
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', sm: '120px 1fr auto' },
+              gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: '120px minmax(0, 1fr) auto' },
               gap: { xs: 0.5, sm: 3 },
               py: 3,
               textDecoration: 'none',

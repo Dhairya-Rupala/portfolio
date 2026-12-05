@@ -53,10 +53,12 @@ export default function MarkdownBody({ html }) {
       className="markdown"
       dangerouslySetInnerHTML={{ __html: html }}
       sx={(theme) => ({
-        fontSize: { xs: '1.0625rem', md: '1.125rem' },
+        fontSize: { xs: '1rem', sm: '1.0625rem', md: '1.125rem' },
         lineHeight: 1.8,
         color: 'text.primary',
-        wordWrap: 'break-word',
+        overflowWrap: 'break-word',
+        minWidth: 0,
+        maxWidth: '100%',
         '& > *:first-child': { mt: 0 },
         '& p, & ul, & ol, & dl': { my: 2.5 },
         '& h2, & h3, & h4, & h5': { fontFamily: fonts.serif, fontWeight: 450, letterSpacing: '-0.015em', scrollMarginTop: '96px', position: 'relative' },
@@ -84,18 +86,19 @@ export default function MarkdownBody({ html }) {
         '& blockquote': {
           m: 0,
           my: 4,
-          pl: 3,
+          pl: { xs: 2, sm: 3 },
           borderLeft: 2,
           borderColor: 'text.primary',
           fontFamily: fonts.serif,
           fontStyle: 'italic',
-          fontSize: '1.2em',
+          fontSize: { xs: '1.1em', sm: '1.2em' },
           lineHeight: 1.6,
           color: 'text.secondary',
           '& p': { my: 1 },
         },
         // Inline code
         '& :not(pre) > code': {
+          overflowWrap: 'anywhere',
           fontFamily: fonts.mono,
           fontSize: '0.85em',
           px: 0.75,
@@ -107,6 +110,7 @@ export default function MarkdownBody({ html }) {
         // Code blocks
         '& .md-code': {
           position: 'relative',
+          maxWidth: '100%',
           my: 4,
           borderRadius: 2,
           border: 1,
@@ -128,6 +132,7 @@ export default function MarkdownBody({ html }) {
           },
           '& pre': { m: 0, pt: 5, pb: 2.5, px: 2, overflowX: 'auto', fontSize: '0.84rem', lineHeight: 1.7 },
           '& code': { fontFamily: fonts.mono, fontSize: '0.84rem', lineHeight: 1.7, background: 'none' },
+          '@media (hover: none)': { '& .md-copy': { opacity: 0.7 } },
           '& .md-copy': {
             position: 'absolute',
             top: 6,
@@ -158,7 +163,7 @@ export default function MarkdownBody({ html }) {
         '& iframe': { maxWidth: '100%', border: 0 },
         '& video, & audio': { maxWidth: '100%' },
         // Tables
-        '& .md-table': { overflowX: 'auto', my: 4, border: 1, borderColor: 'divider', borderRadius: 2 },
+        '& .md-table': { overflowX: 'auto', WebkitOverflowScrolling: 'touch', my: 4, border: 1, borderColor: 'divider', borderRadius: 2 },
         '& table': { borderCollapse: 'collapse', width: '100%', fontSize: '0.92em' },
         '& th, & td': { textAlign: 'left', px: 2, py: 1.25, borderBottom: 1, borderColor: 'divider' },
         '& tr:last-child td': { borderBottom: 0 },
@@ -185,7 +190,7 @@ export default function MarkdownBody({ html }) {
         // Footnotes
         '& .footnotes': { mt: 8, pt: 3, borderTop: 1, borderColor: 'divider', fontSize: '0.9em', color: 'text.secondary' },
         '& .footnotes h2': { fontSize: '0.75rem', fontFamily: fonts.mono, textTransform: 'uppercase', letterSpacing: '0.14em', mt: 0 },
-        '& .sr-only': { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' },
+        '& .sr-only': { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
         '& kbd': { fontFamily: fonts.mono, fontSize: '0.8em', px: 0.75, py: 0.1, border: 1, borderColor: 'divider', borderBottomWidth: 2, borderRadius: 1 },
         '& details': { my: 3, px: 2, py: 1.5, border: 1, borderColor: 'divider', borderRadius: 2, '& summary': { cursor: 'pointer', fontWeight: 500 } },
         '& mark': { bgcolor: 'text.primary', color: 'background.default', px: 0.5 },

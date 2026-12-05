@@ -49,9 +49,9 @@ export default function Post({ meta, html, toc, newer, older }) {
     <Layout title={meta.title} description={meta.description}>
       <ReadingProgress />
       <Container maxWidth="lg">
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: showToc ? 'minmax(0, 1fr) 720px minmax(0, 1fr)' : '1fr' }, columnGap: 6 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: showToc ? 'minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr)' : 'minmax(0, 1fr)' }, columnGap: 6 }}>
           <Box sx={{ display: { xs: 'none', lg: showToc ? 'block' : 'none' } }} />
-          <Box sx={{ maxWidth: 720, width: '100%', mx: 'auto' }}>
+          <Box sx={{ maxWidth: 720, width: '100%', minWidth: 0, mx: 'auto' }}>
             <Button component={NextLink} href="/blog/" color="inherit" startIcon={<ArrowBack />} size="small" sx={{ mt: { xs: 4, md: 6 }, ml: -1.5, color: 'text.secondary' }}>
               All writing
             </Button>
@@ -82,7 +82,7 @@ export default function Post({ meta, html, toc, newer, older }) {
             )}
             <MarkdownBody html={html} />
             {(newer || older) && (
-              <Box sx={{ mt: 10, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+              <Box sx={{ mt: 10, display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
                 <PostNavLink post={older} label="← Older" align="left" />
                 <PostNavLink post={newer} label="Newer →" align="right" />
               </Box>
