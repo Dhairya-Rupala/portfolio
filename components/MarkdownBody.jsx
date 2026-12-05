@@ -200,6 +200,8 @@ export default function MarkdownBody({ html }) {
         '& table': { borderCollapse: 'collapse', width: '100%', fontSize: '0.92em' },
         '& th, & td': { textAlign: 'left', px: 2, py: 1.25, borderBottom: 1, borderColor: 'divider' },
         '& tr:last-child td': { borderBottom: 0 },
+        '& td code': { whiteSpace: 'nowrap' },
+        '& th, & td:not(:first-of-type)': { minWidth: { xs: 176, sm: 0 } },
         '& th': { fontFamily: fonts.mono, fontSize: '0.74rem', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500, color: 'text.secondary', bgcolor: 'action.hover' },
         // Callouts
         '& .md-callout': {
