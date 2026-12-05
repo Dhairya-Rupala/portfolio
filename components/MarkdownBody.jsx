@@ -18,6 +18,19 @@ const tokenStyles = (c) => ({
   '& .hljs-deletion': { color: c.keyword, textDecoration: 'line-through' },
 })
 
+// Muted diagram palette (used by inline SVG diagrams through CSS variables).
+const diagram = {
+  light: { tb: '#0B0B0A', t: '#2A2925', td: '#6F695E', card: '#FCFAF5', code: '#EFE9DC', border: '#D6CEBE', surface: '#F2EDE2',
+    accent: '#2F4F7F', g: '#2F6B45', o: '#9A5A1A', r: '#9A3B3B', p: '#5E4485', c: '#2B6B73', y: '#806212', pk: '#94406A' },
+  dark: { tb: '#F7F3EA', t: '#E4DED1', td: '#9C958A', card: '#1A1A18', code: '#161615', border: '#383631', surface: '#121211',
+    accent: '#9DB9E3', g: '#A9C99A', o: '#E3B57A', r: '#E39B8B', p: '#C3A6E0', c: '#8FCBCF', y: '#E2CD7F', pk: '#E3A0C0' },
+}
+const softOf = { accent: 'as', g: 'gs', o: 'os', r: 'rs', p: 'ps', c: 'cs', y: 'ys', pk: 'pks' }
+const diagramVars = (d, pct) => ({
+  ...Object.fromEntries(Object.entries(d).map(([k, v]) => [`--${k}`, v])),
+  ...Object.fromEntries(Object.entries(softOf).map(([k, s]) => [`--${s}`, `color-mix(in srgb, ${d[k]} ${pct}%, transparent)`])),
+})
+
 const calloutTone = { note: '#3B5B8C', tip: '#3A6B47', important: '#6B4A8C', warning: '#8C6A1F', caution: '#8C3B3B' }
 
 export default function MarkdownBody({ html }) {
@@ -129,7 +142,12 @@ export default function MarkdownBody({ html }) {
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             opacity: 0.55,
+            right: 56,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
           },
+          '&[data-title]::before': { textTransform: 'none', letterSpacing: '0.02em', fontSize: '0.74rem' },
           '& pre': { m: 0, pt: 5, pb: 2.5, px: 2, overflowX: 'auto', fontSize: '0.84rem', lineHeight: 1.7 },
           '& code': { fontFamily: fonts.mono, fontSize: '0.84rem', lineHeight: 1.7, background: 'none' },
           '@media (hover: none)': { '& .md-copy': { opacity: 0.7 } },
@@ -154,6 +172,21 @@ export default function MarkdownBody({ html }) {
         // Media
         '& img': { maxWidth: '100%', height: 'auto', borderRadius: 1 },
         '& figure': { mx: 0, my: 5 },
+        '& .md-diagram': {
+          ...diagramVars(diagram.light, 11),
+          ...theme.applyStyles('dark', diagramVars(diagram.dark, 14)),
+          '& .md-diagram-scroll': {
+            overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 2,
+            bgcolor: 'var(--surface)',
+            p: { xs: 1.5, sm: 2.5 },
+          },
+          '& svg': { display: 'block', width: '100%', minWidth: 640, height: 'auto', mx: 'auto' },
+          '& svg text': { fontFamily: fonts.sans },
+        },
         '& .md-image img, & .md-video video': { display: 'block', width: '100%', borderRadius: 2, border: 1, borderColor: 'divider' },
         '& .md-video video': { bgcolor: '#000' },
         '& .md-audio audio': { width: '100%', display: 'block' },
