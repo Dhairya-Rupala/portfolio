@@ -1,70 +1,64 @@
-import { useTheme } from './ThemeContext'
+import NextLink from 'next/link'
+import { useRouter } from 'next/router'
+import AppBar from '@mui/material/AppBar'
+import Toolbar from '@mui/material/Toolbar'
+import Container from '@mui/material/Container'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
+import ThemeToggle from './ThemeToggle'
+import { fonts } from '../lib/theme'
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/blog/', label: 'Writing' },
+]
 
 export default function Navbar() {
-  const { theme, toggle } = useTheme()
+  const { pathname } = useRouter()
+  const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href.replace(/\/$/, '')))
 
   return (
-    <header
-      style={{
-        borderBottom: '1px solid var(--border)',
-        background: 'var(--bg)',
+    <AppBar
+      position="sticky"
+      sx={{
+        borderBottom: 1,
+        borderColor: 'divider',
+        backdropFilter: 'saturate(140%) blur(10px)',
+        backgroundColor: 'rgba(var(--mui-palette-background-defaultChannel) / 0.82)',
+        color: 'text.primary',
       }}
-      className="sticky top-0 z-50 transition-all"
     >
-      <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Monogram */}
-        <a
-          href="/"
-          className="font-mono-custom text-sm tracking-widest uppercase"
-          style={{ color: 'var(--accent)', letterSpacing: '0.15em' }}
-        >
-          DR
-        </a>
-
-        {/* Right: nav links + toggle */}
-        <div className="flex items-center gap-6">
-          <nav className="hidden sm:flex items-center gap-5">
-            <a
-              href="/"
-              className="font-mono-custom text-xs tracking-widest uppercase transition-opacity hover:opacity-60"
-              style={{ color: 'var(--fg-muted)', letterSpacing: '0.12em' }}
-            >
-              home
-            </a>
-            <a
-              href="/blogs"
-              className="font-mono-custom text-xs tracking-widest uppercase transition-opacity hover:opacity-60"
-              style={{ color: 'var(--fg-muted)', letterSpacing: '0.12em' }}
-            >
-              writing
-            </a>
-          </nav>
-
-          {/* Theme toggle — text label with dot indicator */}
-          <button
-            onClick={toggle}
-            className="theme-toggle flex items-center gap-1.5"
-            aria-label="Toggle theme"
+      <Container maxWidth="md">
+        <Toolbar disableGutters sx={{ minHeight: { xs: 60, sm: 68 }, gap: 1 }}>
+          <Typography
+            component={NextLink}
+            href="/"
+            sx={{ fontFamily: fonts.serif, fontSize: { xs: '1.15rem', sm: '1.35rem' }, fontWeight: 500, whiteSpace: 'nowrap', textDecoration: 'none', color: 'inherit', mr: 'auto', letterSpacing: '-0.02em' }}
           >
-            <span
-              className="font-mono-custom text-xs uppercase"
-              style={{ letterSpacing: '0.1em' }}
-            >
-              {theme === 'dark' ? 'light' : 'dark'}
-            </span>
-            <span
-              style={{
-                width: '5px',
-                height: '5px',
-                borderRadius: '50%',
-                background: theme === 'dark' ? 'var(--fg-muted)' : 'var(--accent)',
-                display: 'inline-block',
-                transition: 'background 0.3s ease',
+            Dhairya Rupala<Box component="span" sx={{ color: 'text.disabled' }}>.</Box>
+          </Typography>
+          {links.map((l) => (
+            <Button
+              key={l.href}
+              component={NextLink}
+              href={l.href}
+              color="inherit"
+              size="small"
+              sx={{
+                color: isActive(l.href) ? 'text.primary' : 'text.secondary',
+                fontWeight: isActive(l.href) ? 600 : 500,
+                '&:hover': { color: 'text.primary', backgroundColor: 'action.hover' },
               }}
-            />
-          </button>
-        </div>
-      </div>
-    </header>
+            >
+              {l.label}
+            </Button>
+          ))}
+          <Box sx={{ ml: 1 }}>
+            <ThemeToggle />
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
   )
 }

@@ -6,15 +6,17 @@ Thumbs.db
 .env
 *.pem
 
-# Common logs and caches
+# Logs and caches
 *.log
 .cache/
 
-# Common build/dependency directories
+# Dependencies and build output
 node_modules/
 dist/
 build/
-venv/
-__pycache__/
-
+out/
 .next/
+next-env.d.ts
+
+# Generated at build time from content/blog
+public/blog-media/
