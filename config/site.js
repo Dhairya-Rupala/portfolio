@@ -8,8 +8,6 @@ export const siteConfig = {
   title: "Senior Software Engineer",
   tagline:
     "Building thoughtful software. Reading good books. Chasing mountains.",
-  // Words in the tagline that get a hand-drawn underline.
-  highlight: "thoughtful software",
 
   // Public URL of the site (used for the RSS feed and link previews).
   siteUrl: "https://dhairya-rupala.github.io/portfolio",
@@ -55,35 +53,6 @@ export const siteConfig = {
       company: "Sprinklr",
       type: "full-time",
       current: true,
-    },
-  ],
-
-  // ── Side projects ────────────────────────────
-  // Keep this short: the three or four you'd want someone to see.
-  projects: [
-    {
-      name: "BMP Blogify",
-      description: "A blog platform for the university community.",
-      tech: "JavaScript",
-      href: "https://github.com/Dhairya-Rupala/BMP-blogify",
-    },
-    {
-      name: "Chat app",
-      description: "A chat app built with React and TypeScript.",
-      tech: "TypeScript · React",
-      href: "https://github.com/Dhairya-Rupala/chatapp-ts-react",
-    },
-    {
-      name: "Dijkstra GUI",
-      description: "An interactive visualisation of Dijkstra's shortest-path algorithm.",
-      tech: "Python",
-      href: "https://github.com/Dhairya-Rupala/Dijksta-GUI",
-    },
-    {
-      name: "Sudoku solver",
-      description: "A Sudoku solver with a Python backend.",
-      tech: "Python",
-      href: "https://github.com/Dhairya-Rupala/Sudoku-solver",
     },
   ],
 

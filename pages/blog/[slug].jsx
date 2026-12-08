@@ -4,7 +4,6 @@ import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import ArrowBack from '@mui/icons-material/ArrowBack'
 import Layout from '../../components/Layout'
 import MarkdownBody from '../../components/MarkdownBody'
@@ -30,7 +29,7 @@ function PostNavLink({ post, label, align }) {
         color: 'inherit',
         textAlign: align,
         transition: 'border-color .2s',
-        '&:hover': { borderColor: 'text.primary' },
+        '&:hover': { borderColor: 'primary.main', bgcolor: 'background.paper' },
       }}
     >
       <Typography variant="overline" component="p" color="text.secondary">
@@ -70,9 +69,11 @@ export default function Post({ meta, html, toc, newer, older }) {
                 </Typography>
               )}
               {meta.tags.length > 0 && (
-                <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 3, flexWrap: 'wrap' }}>
+                <Stack direction="row" spacing={1.5} useFlexGap sx={{ mt: 3, flexWrap: 'wrap' }}>
                   {meta.tags.map((t) => (
-                    <Chip key={t} label={t} size="small" variant="outlined" />
+                    <Typography key={t} variant="caption" sx={{ color: 'primary.main' }}>
+                      #{t}
+                    </Typography>
                   ))}
                 </Stack>
               )}

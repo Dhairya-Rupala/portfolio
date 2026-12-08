@@ -1,5 +1,4 @@
 import '@fontsource-variable/inter'
-import '@fontsource-variable/fraunces'
 import '@fontsource-variable/jetbrains-mono'
 import Head from 'next/head'
 import { AppCacheProvider } from '@mui/material-nextjs/v14-pagesRouter'

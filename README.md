@@ -41,7 +41,7 @@ draft: false       # true hides the post
 | Callout | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]` |
 | Anything else | raw HTML (`<iframe>`, `<video>`, `<details>`, …) |
 
-Tables, task lists, footnotes and strikethrough (GitHub-flavoured Markdown) are supported. See `content/blog/hello-world/index.md` for a working example of everything.
+Tables, task lists, footnotes and strikethrough (GitHub-flavoured Markdown) are supported. See the existing posts in `content/blog/` for working examples.
 
 ## Deploying
 

@@ -8,12 +8,36 @@ import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 import ThemeToggle from './ThemeToggle'
 import { useCommandMenu, Kbd } from './CommandMenu'
-import { fonts } from '../lib/theme'
+import { siteConfig } from '../config/site'
 
 const links = [
   { href: '/', label: 'Home' },
   { href: '/blog/', label: 'Writing' },
 ]
+
+export function Monogram({ size = 32 }) {
+  const initials = siteConfig.name.split(' ').map((w) => w[0]).join('').slice(0, 2)
+  return (
+    <Box
+      aria-hidden="true"
+      sx={{
+        width: size,
+        height: size,
+        flexShrink: 0,
+        display: 'grid',
+        placeItems: 'center',
+        borderRadius: 1.5,
+        bgcolor: 'rgba(var(--mui-palette-primary-mainChannel) / 0.14)',
+        color: 'primary.main',
+        fontWeight: 650,
+        fontSize: size * 0.4,
+        letterSpacing: '-0.02em',
+      }}
+    >
+      {initials}
+    </Box>
+  )
+}
 
 export default function Navbar() {
   const { pathname } = useRouter()
@@ -24,22 +48,21 @@ export default function Navbar() {
     <AppBar
       position="sticky"
       sx={{
+        backdropFilter: 'blur(12px)',
+        backgroundColor: 'rgba(var(--mui-palette-background-defaultChannel) / 0.85)',
+        color: 'text.primary',
         borderBottom: 1,
         borderColor: 'divider',
-        backdropFilter: 'saturate(140%) blur(10px)',
-        backgroundColor: 'rgba(var(--mui-palette-background-defaultChannel) / 0.82)',
-        color: 'text.primary',
       }}
     >
-      <Container maxWidth="md">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 60, sm: 68 }, gap: { xs: 0.25, sm: 1 } }}>
-          <Typography
-            component={NextLink}
-            href="/"
-            sx={{ fontFamily: fonts.serif, fontSize: { xs: '1.15rem', sm: '1.35rem' }, fontWeight: 500, whiteSpace: 'nowrap', textDecoration: 'none', color: 'inherit', mr: 'auto', letterSpacing: '-0.02em' }}
-          >
-            Dhairya Rupala<Box component="span" sx={{ color: 'text.disabled' }}>.</Box>
-          </Typography>
+      <Container maxWidth="lg">
+        <Toolbar disableGutters sx={{ minHeight: { xs: 60, sm: 64 }, gap: { xs: 0.25, sm: 0.75 } }}>
+          <Box component={NextLink} href="/" sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mr: 'auto', textDecoration: 'none', color: 'inherit' }}>
+            <Monogram />
+            <Typography sx={{ fontWeight: 600, fontSize: '0.95rem', letterSpacing: '-0.01em', display: { xs: 'none', sm: 'block' } }}>
+              {siteConfig.name}
+            </Typography>
+          </Box>
           {links.map((l) => (
             <Button
               key={l.href}
@@ -49,10 +72,11 @@ export default function Navbar() {
               size="small"
               sx={{
                 color: isActive(l.href) ? 'text.primary' : 'text.secondary',
-                fontWeight: isActive(l.href) ? 600 : 500,
+                bgcolor: isActive(l.href) ? 'action.hover' : 'transparent',
+                fontWeight: 500,
                 minWidth: 0,
-                px: { xs: 1, sm: 1.5 },
-                '&:hover': { color: 'text.primary', backgroundColor: 'action.hover' },
+                px: 1.5,
+                '&:hover': { color: 'text.primary', bgcolor: 'action.hover' },
               }}
             >
               {l.label}
@@ -63,13 +87,11 @@ export default function Navbar() {
             color="inherit"
             size="small"
             aria-label="Open command menu"
-            sx={{ display: { xs: 'none', sm: 'inline-flex' }, ml: 1, gap: 0.5, color: 'text.secondary', border: 1, borderColor: 'divider', height: 36, px: 1.25 }}
+            sx={{ display: { xs: 'none', sm: 'inline-flex' }, ml: 0.5, color: 'text.secondary', height: 34, px: 1, minWidth: 0 }}
           >
-            <Kbd sx={{ border: 0, px: 0, color: 'inherit', fontSize: '0.8rem' }}>⌘K</Kbd>
+            <Kbd sx={{ fontSize: '0.75rem' }}>⌘K</Kbd>
           </Button>
-          <Box sx={{ ml: { xs: 0.5, sm: 0.5 } }}>
-            <ThemeToggle />
-          </Box>
+          <ThemeToggle />
         </Toolbar>
       </Container>
     </AppBar>

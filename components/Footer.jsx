@@ -40,10 +40,10 @@ export function SocialLinks({ size = 'small', withRss = false }) {
 
 export default function Footer() {
   return (
-    <Container component="footer" maxWidth="md" sx={{ mt: { xs: 10, md: 14 } }}>
-      <Box sx={{ py: 4, borderTop: 1, borderColor: 'divider', display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+    <Container component="footer" maxWidth="lg" sx={{ mt: { xs: 10, md: 14 } }}>
+      <Box sx={{ py: 3, borderTop: 1, borderColor: 'divider', display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 1.5 }}>
         <Typography variant="caption" color="text.secondary" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
-          © {new Date().getFullYear()} {siteConfig.name}. Built with Next.js & Material UI.
+          © {new Date().getFullYear()} {siteConfig.name}
         </Typography>
         <SocialLinks withRss />
       </Box>

@@ -5,7 +5,7 @@ import Footer from './Footer'
 import { siteConfig } from '../config/site'
 import { withBase } from '../lib/paths'
 
-export default function Layout({ title, description, children }) {
+export default function Layout({ title, description, bare = false, children }) {
   const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} · ${siteConfig.title}`
   const desc = description || `${siteConfig.name}, ${siteConfig.title}. ${siteConfig.tagline}`
   return (
@@ -19,11 +19,11 @@ export default function Layout({ title, description, children }) {
         <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} · Writing`} href={withBase('/feed.xml')} />
       </Head>
       <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
-        <Navbar />
+        {!bare && <Navbar />}
         <Box component="main" sx={{ flex: 1 }}>
           {children}
         </Box>
-        <Footer />
+        {!bare && <Footer />}
       </Box>
     </>
   )

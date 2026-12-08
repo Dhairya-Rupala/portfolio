@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react'
 import Box from '@mui/material/Box'
 import { fonts } from '../lib/theme'
 
-// Syntax colours tuned for ivory (light) and black (dark).
+// Syntax colours: low-saturation tones that sit on the stone palette.
 const code = {
-  light: { bg: '#EFE9DC', fg: '#1D1D1B', comment: '#8A8377', keyword: '#7A2E2E', string: '#2F5D3A', number: '#8A4B12', title: '#1F3F6B', attr: '#5B3A7A' },
-  dark: { bg: '#161615', fg: '#ECE6D8', comment: '#7C766B', keyword: '#E39B8B', string: '#A9C99A', number: '#E3B57A', title: '#9DB9E3', attr: '#C3A6E0' },
+  light: { bg: '#E6E3DD', fg: '#2A2926', comment: '#8C877F', keyword: '#7D4F4A', string: '#4F6B57', number: '#86643F', title: '#4A5D73', attr: '#6A5A75' },
+  dark: { bg: '#141514', fg: '#E1DED7', comment: '#77736C', keyword: '#C9A19A', string: '#A6BBA9', number: '#CDB28E', title: '#A3B2C4', attr: '#B7A9BF' },
 }
 
 const tokenStyles = (c) => ({
@@ -20,9 +20,9 @@ const tokenStyles = (c) => ({
 
 // Muted diagram palette (used by inline SVG diagrams through CSS variables).
 const diagram = {
-  light: { tb: '#0B0B0A', t: '#2A2925', td: '#6F695E', card: '#FCFAF5', code: '#EFE9DC', border: '#D6CEBE', surface: '#F2EDE2', line: '#8F887B',
+  light: { tb: '#1E1D1B', t: '#2A2926', td: '#6E6A63', card: '#F8F7F4', code: '#E6E3DD', border: '#D2CEC6', surface: '#F1EFEB', line: '#8E8981',
     accent: '#2F4F7F', g: '#2F6B45', o: '#9A5A1A', r: '#9A3B3B', p: '#5E4485', c: '#2B6B73', y: '#806212', pk: '#94406A' },
-  dark: { tb: '#F7F3EA', t: '#E4DED1', td: '#9C958A', card: '#1A1A18', code: '#161615', border: '#383631', surface: '#121211', line: '#77716A',
+  dark: { tb: '#EDEAE4', t: '#E1DED7', td: '#9B978F', card: '#222321', code: '#141514', border: '#3A3B38', surface: '#1C1D1B', line: '#75726C',
     accent: '#9DB9E3', g: '#A9C99A', o: '#E3B57A', r: '#E39B8B', p: '#C3A6E0', c: '#8FCBCF', y: '#E2CD7F', pk: '#E3A0C0' },
 }
 const softOf = { accent: 'as', g: 'gs', o: 'os', r: 'rs', p: 'ps', c: 'cs', y: 'ys', pk: 'pks' }
@@ -31,7 +31,7 @@ const diagramVars = (d, pct) => ({
   ...Object.fromEntries(Object.entries(softOf).map(([k, s]) => [`--${s}`, `color-mix(in srgb, ${d[k]} ${pct}%, transparent)`])),
 })
 
-const calloutTone = { note: '#3B5B8C', tip: '#3A6B47', important: '#6B4A8C', warning: '#8C6A1F', caution: '#8C3B3B' }
+const calloutTone = { note: '#56677A', tip: '#5E7266', important: '#6E6279', warning: '#8A7350', caution: '#8A5A55' }
 
 export default function MarkdownBody({ html }) {
   const ref = useRef(null)
@@ -74,14 +74,14 @@ export default function MarkdownBody({ html }) {
         maxWidth: '100%',
         '& > *:first-child': { mt: 0 },
         '& p, & ul, & ol, & dl': { my: 2.5 },
-        '& h2, & h3, & h4, & h5': { fontFamily: fonts.serif, fontWeight: 450, letterSpacing: '-0.015em', scrollMarginTop: '96px', position: 'relative' },
+        '& h2, & h3, & h4, & h5': { fontFamily: fonts.display, fontWeight: 600, letterSpacing: '-0.02em', scrollMarginTop: '96px', position: 'relative' },
         '& h2': { fontSize: { xs: '1.75rem', md: '2rem' }, lineHeight: 1.2, mt: 7, mb: 2 },
         '& h3': { fontSize: { xs: '1.4rem', md: '1.5rem' }, lineHeight: 1.3, mt: 5, mb: 1.5 },
         '& h4': { fontSize: '1.2rem', mt: 4, mb: 1 },
         '& .md-anchor': { ml: 1, opacity: 0, textDecoration: 'none', color: 'text.disabled', fontWeight: 400, transition: 'opacity .15s' },
         '& h2:hover .md-anchor, & h3:hover .md-anchor, & h4:hover .md-anchor': { opacity: 1 },
         '& a:not(.md-anchor)': {
-          color: 'text.primary',
+          color: 'primary.main',
           textDecoration: 'underline',
           textDecorationThickness: '1px',
           textUnderlineOffset: '3px',
@@ -101,10 +101,8 @@ export default function MarkdownBody({ html }) {
           my: 4,
           pl: { xs: 2, sm: 3 },
           borderLeft: 2,
-          borderColor: 'text.primary',
-          fontFamily: fonts.serif,
-          fontStyle: 'italic',
-          fontSize: { xs: '1.1em', sm: '1.2em' },
+          borderColor: 'primary.main',
+          fontSize: { xs: '1.05em', sm: '1.1em' },
           lineHeight: 1.6,
           color: 'text.secondary',
           '& p': { my: 1 },
@@ -221,7 +219,7 @@ export default function MarkdownBody({ html }) {
           Object.entries(calloutTone).map(([k, c]) => [`& .md-callout-${k}`, { borderLeftColor: c, '& .md-callout-title': { color: c } }])
         ),
         ...theme.applyStyles('dark', {
-          '& .md-callout .md-callout-title': { filter: 'brightness(1.8)' },
+          '& .md-callout .md-callout-title': { filter: 'brightness(1.6)' },
         }),
         // Footnotes
         '& .footnotes': { mt: 8, pt: 3, borderTop: 1, borderColor: 'divider', fontSize: '0.9em', color: 'text.secondary' },
@@ -229,7 +227,7 @@ export default function MarkdownBody({ html }) {
         '& .sr-only': { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
         '& kbd': { fontFamily: fonts.mono, fontSize: '0.8em', px: 0.75, py: 0.1, border: 1, borderColor: 'divider', borderBottomWidth: 2, borderRadius: 1 },
         '& details': { my: 3, px: 2, py: 1.5, border: 1, borderColor: 'divider', borderRadius: 2, '& summary': { cursor: 'pointer', fontWeight: 500 } },
-        '& mark': { bgcolor: 'text.primary', color: 'background.default', px: 0.5 },
+        '& mark': { bgcolor: 'rgba(var(--mui-palette-primary-mainChannel) / 0.2)', color: 'inherit', px: 0.5, borderRadius: 0.5 },
       })}
     />
   )

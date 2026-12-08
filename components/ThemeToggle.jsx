@@ -19,7 +19,7 @@ export default function ThemeToggle() {
         size="small"
         aria-label="Toggle colour theme"
         onClick={() => setMode(next)}
-        sx={{ border: 1, borderColor: 'divider', width: 36, height: 36 }}
+        sx={{ width: 34, height: 34, color: 'text.secondary', '&:hover': { color: 'text.primary' } }}
       >
         {mounted && current === 'dark' ? <LightModeOutlined fontSize="small" /> : <DarkModeOutlined fontSize="small" />}
       </IconButton>
