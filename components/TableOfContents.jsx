@@ -38,7 +38,7 @@ export default function TableOfContents({ toc }) {
                   pl: t.level === 3 ? 3 : 1.75,
                   ml: '-1px',
                   borderLeft: 1,
-                  borderColor: active ? 'text.primary' : 'transparent',
+                  borderColor: active ? 'primary.main' : 'transparent',
                   fontSize: '0.84rem',
                   lineHeight: 1.45,
                   textDecoration: 'none',

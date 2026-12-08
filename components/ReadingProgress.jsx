@@ -27,7 +27,7 @@ export default function ReadingProgress() {
         right: 0,
         height: 2,
         zIndex: 1200,
-        bgcolor: 'text.primary',
+        bgcolor: 'primary.main',
         transformOrigin: '0 50%',
         transform: `scaleX(${progress})`,
         transition: 'transform .1s linear',
