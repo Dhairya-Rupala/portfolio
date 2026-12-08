@@ -199,9 +199,6 @@ export default function Home({ posts }) {
               )}
             </Section>
 
-            <Typography variant="caption" color="text.disabled" component="p" sx={{ pb: 8, maxWidth: '52ch' }}>
-              © {new Date().getFullYear()} {name}. Written in Markdown, built with Next.js and Material UI, hosted on GitHub Pages.
-            </Typography>
           </Box>
         </Box>
       </Container>
